@@ -19,9 +19,17 @@ const { AVATAR_DIRECTORY } = require('./lib/uploads');
 const app = express();
 const server = http.createServer(app);
 
-const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+const CLIENT_ORIGINS = [...new Set([
+    'http://localhost:5173',
+    'http://127.0.0.1:5173',
+    'https://commonroom-1.onrender.com',
+    ...(process.env.CLIENT_ORIGIN || '')
+        .split(',')
+        .map((origin) => origin.trim())
+        .filter(Boolean),
+])];
 
-app.use(cors({ origin: CLIENT_ORIGIN }));
+app.use(cors({ origin: CLIENT_ORIGINS }));
 app.use(express.json());
 app.use('/media/avatars', express.static(AVATAR_DIRECTORY, {
     dotfiles: 'deny',
@@ -44,7 +52,7 @@ app.use('/api/attachments', authenticate, attachmentRoutes);
 
 const io = new Server(server, {
     cors: {
-        origin: CLIENT_ORIGIN,
+        origin: CLIENT_ORIGINS,
         methods: ['GET', 'POST'],
     },
 });

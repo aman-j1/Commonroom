@@ -31,6 +31,13 @@ A small, private community chat app built with React, Express, Socket.IO, and Mo
 The client uses `http://localhost:5001` by default. To use another backend address, set
 `VITE_SERVER_URL` in the client environment.
 
+## Deployment
+
+Set `VITE_SERVER_URL` on the static site to the backend's public URL, then trigger a new
+static-site deployment so Vite bakes the value into the client bundle. The backend accepts
+the Commonroom Render static-site origin and local development origins. Additional permitted
+frontend origins can be supplied as a comma-separated `CLIENT_ORIGIN` value on the backend.
+
 ## Features
 
 - Email and password registration and sign-in; passwords are hashed with bcrypt.
